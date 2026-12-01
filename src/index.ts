@@ -1,10 +1,12 @@
 import express from 'express';
 import { initializeEngine } from './core';
+import uploadRoutes from '../server/routes/upload';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use('/api', uploadRoutes);
 
 initializeEngine();
 

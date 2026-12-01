@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { uploadFile } from '../services/uploadService';
 
 export const ChatBox = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -7,16 +8,9 @@ export const ChatBox = () => {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    const formData = new FormData();
-    formData.append('file', file);
-
     try {
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-      if (!response.ok) throw new Error('Upload failed');
-      console.log('File uploaded successfully');
+      const filePath = await uploadFile(file as unknown as File);
+      console.log('File uploaded successfully:', filePath);
     } catch (error) {
       console.error('Error uploading file:', error);
     }

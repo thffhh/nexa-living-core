@@ -1,0 +1,1 @@
+export interface BaseEntity { id: string; createdAt: Date; updatedAt: Date; } export interface UserProfile { id: string; username: string; email: string; avatarUrl?: string; } export interface ApiError { code: string; message: string; details?: unknown; }

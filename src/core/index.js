@@ -1,0 +1,1 @@
+export const initializeCore = () => { console.log('Core module initialized successfully.'); }; export default { initializeCore };
